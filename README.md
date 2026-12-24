@@ -16,6 +16,9 @@ The project explores how machine learning and Natural Language Processing can be
 It follows a three-week development journey, progressing from building an initial sentiment classification model to improving its performance and transforming it into an interactive web application.
 
 The final application allows users to analyse individual movie reviews or upload CSV files containing multiple reviews for batch sentiment classification.
+### 🚀 Live Demo
+
+Try NeuroNLP here: [NeuroNLP Sentiment Analyzer](https://neuronlp-sentiment-analyzer.streamlit.app/)
 
 ## 2. Project Development Journey
 
