@@ -1,141 +1,116 @@
-# Movie Review Sentiment Analysis
+ 
+# 🎬 NeuroNLP: Sentiment Analyzer
+
+**An intelligent movie review sentiment analysis application powered by Natural Language Processing and Machine Learning.**
 
 ## Project Overview
 
-This project uses Natural Language Processing (NLP) and Machine Learning to classify IMDB movie reviews as either **Positive** or **Negative**.
+NeuroNLP is a Streamlit-based web application that analyses movie reviews and classifies them as either Positive or Negative.
 
-The project was completed in two stages, progressing from a basic CountVectorizer model to an improved TF-IDF model with unigram and bigram features.
+The application uses a trained Logistic Regression model with TF-IDF feature extraction to perform sentiment classification.
 
-## Dataset
+It supports both individual review analysis and batch processing of multiple reviews through CSV uploads.
 
-- **Dataset:** IMDB Dataset of 50K Movie Reviews
-- **Total reviews:** 50,000
-- **Positive reviews:** 25,000
-- **Negative reviews:** 25,000
-- **Training samples:** 40,000
-- **Testing samples:** 10,000
+## Features
 
-## Technologies Used
+- Single movie review sentiment analysis.
+- Positive and Negative sentiment classification.
+- Prediction confidence scores.
+- Batch analysis of multiple reviews using CSV files.
+- Automatic review column selection.
+- Sentiment distribution visualisation.
+- Downloadable prediction results.
+- Input validation and error handling.
+- Model caching for efficient performance.
 
-- Python
-- Pandas
-- NumPy
-- Matplotlib
-- Seaborn
-- Scikit-learn
-- Natural Language Processing (NLP)
-- Joblib
+## Model Performance
 
-## Week 1: Initial Sentiment Classification Model
+The underlying machine learning model was developed and evaluated during Week 2 of the internship.
 
-### Methodology
-
-1. Loaded and explored the IMDB dataset.
-2. Cleaned movie reviews by converting text to lowercase and removing HTML tags and punctuation.
-3. Converted sentiment labels into numerical values.
-4. Split the dataset into 80% training and 20% testing data.
-5. Applied CountVectorizer with a maximum of 10,000 features.
-6. Trained a Logistic Regression classifier.
-7. Evaluated the model using accuracy, precision, recall, classification report, and confusion matrix.
-8. Tested the model using custom movie reviews.
-
-### Week 1 Results
-
-- **Algorithm:** Logistic Regression
-- **Feature Extraction:** CountVectorizer
-- **Maximum Features:** 10,000
-- **Test Accuracy:** 87.71%
-
-## Week 2: Better Features and Honest Evaluation
-
-The second stage focused on improving feature extraction, evaluating model performance more comprehensively, understanding model decisions, and saving the trained model for reuse.
-
-### Methodology
-
-1. Implemented TF-IDF (Term Frequency-Inverse Document Frequency).
-2. Used unigram and bigram features with `ngram_range=(1, 2)`.
-3. Trained an improved Logistic Regression classifier.
-4. Evaluated the model using accuracy, precision, recall, and F1-score.
-5. Examined the confusion matrix and classification report.
-6. Investigated positive and negative feature coefficients.
-7. Analyzed individual word and phrase contributions to model predictions.
-8. Built and saved a complete Scikit-learn pipeline using Joblib.
-9. Reloaded the saved pipeline and tested it with new movie reviews.
-
-### Week 2 Model Configuration
-
-- **Feature Extraction:** TF-IDF
-- **N-grams:** Unigrams and Bigrams
-- **Maximum Features:** 10,000
-- **Classifier:** Logistic Regression
-- **Maximum Iterations:** 1,000
-
-### Week 2 Model Performance
-
-| Evaluation Metric | Result |
+| Metric | Score |
 |---|---:|
 | Accuracy | 89.58% |
 | Precision | 88.76% |
 | Recall | 90.64% |
-| F1-Score | 89.69% |
+| F1-score | 89.69% |
 
-The improved model achieved 89.58% accuracy, compared with 87.71% in Week 1.
+### Model Architecture
 
-## Model Interpretation and Observations
+- Feature Extraction: TF-IDF
+- N-gram Range: Unigrams and Bigrams
+- Classifier: Logistic Regression
+- Maximum Features: 10,000
 
-Feature analysis showed that words such as `excellent`, `great`, and `wonderful` strongly influenced positive predictions, while words such as `worst`, `bad`, and `awful` strongly influenced negative predictions.
+## Technologies Used
 
-One interesting example was the review:
+- Python
+- Streamlit
+- Scikit-learn
+- Pandas
+- Joblib
+- Matplotlib
 
-**"Not bad at all."**
-
-The model classified this review as negative, despite recognizing the positive phrase "not bad".
-
-This demonstrated a limitation in how the classifier interprets negation and context, highlighting why honest model evaluation is important.
-
-## Saved Model
-
-The trained Week 2 sentiment pipeline was saved as:
-
-`sentiment_pipeline.joblib`
-
-The pipeline combines TF-IDF feature extraction and Logistic Regression, making it possible to reload the trained model and generate predictions without manually repeating the training process.
-
-### Loading the Saved Model
-
-```python
-import joblib
-
-loaded_pipeline = joblib.load("sentiment_pipeline.joblib")
-
-reviews = [
-    "This movie was fantastic and enjoyable.",
-    "The film was terrible and boring."
-]
-
-predictions = loaded_pipeline.predict(reviews)
-
-for review, prediction in zip(reviews, predictions):
-    sentiment = "Positive" if prediction == 1 else "Negative"
-    print(review, "->", sentiment)
-```
-
-## Repository Structure
+## Project Structure
 
 ```text
-Skilzme-First-Sentiment-Classifier/
+NeuroNLP/
 │
-├── README.md
-├── Skilzme_First_Sentiment_Classifier.ipynb
-└── sentiment_pipeline.joblib
+├── app.py
+├── sentiment_pipeline.joblib
+├── requirements.txt
+└── README.md
 ```
 
-## Conclusion
+## Installation and Usage
 
-This project provided practical experience in NLP, text preprocessing, feature extraction, machine learning, model evaluation, feature interpretation, and model deployment preparation.
+### 1. Clone the repository
 
-The progression from CountVectorizer to TF-IDF demonstrated how improved feature representation can enhance sentiment classification performance.
+```bash
+git clone https://github.com/Overlord669/Skilzme-First-Sentiment-Classifier.git
+```
 
-**Week 1 Accuracy:** 87.71%
+### 2. Navigate to the project directory
 
-**Week 2 Accuracy:** 89.58%
+```bash
+cd Skilzme-First-Sentiment-Classifier
+```
+
+### 3. Install dependencies
+
+```bash
+pip install -r requirements.txt
+```
+
+### 4. Run the application
+
+```bash
+streamlit run app.py
+```
+
+The application will open in your browser.
+
+## Input Format
+
+For batch analysis, upload a CSV file containing a column of movie reviews.
+
+Example:
+
+| review |
+|---|
+| This movie was fantastic and entertaining. |
+| The storyline was boring and disappointing. |
+| I really enjoyed watching this film. |
+
+## Important Note
+
+The model is a machine learning classifier and may occasionally misclassify reviews, particularly those involving sarcasm, complex expressions or subtle language.
+
+Confidence scores represent the model's predicted probability, not a guarantee of correctness.
+
+## Acknowledgements
+
+Developed as part of a Machine Learning internship project at SkillMe.
+
+**Project: NeuroNLP – Sentiment Analyzer**
+
+Built with Python, Scikit-learn and Streamlit.
