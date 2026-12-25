@@ -235,6 +235,16 @@ Although NeuroNLP provides useful sentiment classification capabilities, some li
 - The model can misclassify reviews containing sarcasm or complex expressions.
 - Predictions are limited to Positive and Negative categories.
 - Confidence scores represent model probabilities and are not guarantees of correctness.
+- ## 8. Application Screenshots
+
+### Home Interface
+![NeuroNLP Home Interface](4.%20screenshots/home-interface.png)
+
+### Single Review Analysis
+![Single Review Analysis](4.%20screenshots/single-review-analysis.png)
+
+### Batch CSV Analysis
+![Batch CSV Analysis](4.%20screenshots/batch-csv-analysis.png)
 
 **Potential Future Improvements:**
 - Introduce a three-class sentiment classification system: Positive, Negative and Neutral.
@@ -243,7 +253,7 @@ Although NeuroNLP provides useful sentiment classification capabilities, some li
 - Add more interactive visualisations.
 - Deploy the application on a permanent public hosting platform.
 
-## 8. Key Learning Outcomes
+## 9. Key Learning Outcomes
 
 Through this project, I gained practical experience in:
 
@@ -259,7 +269,7 @@ Through this project, I gained practical experience in:
 - Input validation and error handling.
 - GitHub project management and documentation.
 
-## 9. Acknowledgements
+## 10. Acknowledgements
 
 This project was developed as part of my Machine Learning internship at **SkillMe**.
 
