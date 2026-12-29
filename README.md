@@ -297,6 +297,10 @@ This experiment demonstrates that traditional machine learning models can delive
 - Used model caching to improve application efficiency.
 - Added text truncation for transformer input handling.
 
+  ### Model Comparison Screenshot
+
+![Week 4 Model Comparison](week4_model_comparison.png)
+
 ## 10. Acknowledgements
 
 This project was developed as part of my Machine Learning internship at **SkillMe**.
