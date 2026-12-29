@@ -269,6 +269,34 @@ Through this project, I gained practical experience in:
 - Input validation and error handling.
 - GitHub project management and documentation.
 
+  ## Week 4: Transformer Model Comparison
+
+In Week 4, I extended the NeuroNLP Sentiment Studio by comparing my custom TF-IDF + Logistic Regression model with a pre-trained DistilBERT transformer from Hugging Face.
+
+Both models were evaluated on the same 300 IMDB movie reviews.
+
+### Model Comparison Results
+
+| Metric | TF-IDF + Logistic Regression | DistilBERT |
+|---|---:|---:|
+| Accuracy | 92.00% | 91.33% |
+| Total Prediction Time | 0.4547 s | 298.4438 s |
+| Average Time per Review | 0.001516 s | 0.994813 s |
+
+### Key Findings
+
+The TF-IDF + Logistic Regression model achieved slightly higher accuracy and was considerably faster in this evaluation.
+
+This experiment demonstrates that traditional machine learning models can deliver competitive sentiment classification performance while requiring significantly less computational time than transformer-based models in certain environments.
+
+### New Features
+
+- Integrated a pre-trained DistilBERT sentiment analysis model.
+- Added a Compare Models mode to the Streamlit application.
+- Implemented side-by-side model predictions.
+- Used model caching to improve application efficiency.
+- Added text truncation for transformer input handling.
+
 ## 10. Acknowledgements
 
 This project was developed as part of my Machine Learning internship at **SkillMe**.
